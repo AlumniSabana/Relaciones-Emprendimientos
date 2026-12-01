@@ -6,7 +6,7 @@ Página web que muestra, como un grafo, unos 600 emprendimientos de graduados de
 
 ## Uso (resumen)
 
-Al abrir la página aparece una guía; se vuelve a abrir con **¿Cómo usar la herramienta?**, al final de la barra izquierda. Clic en un punto abre la tarjeta de la empresa; clic en un sector de la barra resalta sus empresas; **Filtrar el grafo** arma un grafo con parte de las empresas; **Preguntar al asistente** responde en lenguaje natural y resalta las empresas halladas (es una IA: verifica antes de contactar); **Buscar matches** sugiere con quién hacer negocios.
+Al abrir la página aparece la guía **¿Cómo funciona?**; con los botones **¿Qué encontrarás?** y **¿Cómo funciona?**, al final de la barra izquierda, se abre cada tarjeta cuando quieras. Clic en un punto abre la tarjeta de la empresa; clic en un sector de la barra resalta sus empresas; **Filtrar el grafo** arma un grafo con parte de las empresas; **Preguntar al asistente** responde en lenguaje natural y resalta las empresas halladas (es una IA: verifica antes de contactar); **Buscar matches** sugiere con quién hacer negocios.
 
 ## Stack
 
@@ -52,7 +52,7 @@ Solo nombres (los valores nunca se versionan; `.env*` está en `.gitignore`):
 ```bash
 uv run --with pytest --with pandas --with scikit-learn --with openpyxl pytest -q   # desde la raíz: 161 pruebas
 uv run --with pandas --with scikit-learn python tools/certify.py                   # 15 comprobaciones de las relaciones
-cd web && npm test                                                                  # 210 pruebas
+cd web && npm test                                                                  # 213 pruebas
 cd web && npm run build                                                             # tipos + compilación
 ```
 

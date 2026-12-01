@@ -255,6 +255,8 @@ description: "Lista de tareas para el grafo de empresas similares"
 - [X] T085 Reencuadrar el grafo al cambiar el tamaño del lienzo (`ResizeObserver` continuo y `touchedRef` en `web/src/components/Graph.tsx`: sin vista movida se reencuadra; con vista movida o empresa centrada se conserva el centro y el zoom); pruebas en `web/src/__tests__/Graph.resize.test.tsx`
 - [X] T086 Caché de contexto del chat: catálogo como prefijo idéntico de la instrucción de sistema (caché implícito de Gemini), último modelo que respondió primero (`lastGood`) y registro de tokens en caché en `web/api/chat.ts`; el caché explícito no está disponible en el nivel gratuito; pruebas del handler en `web/src/__tests__/chat.handler.test.ts`
 - [X] T087 Actualizar dependencias de desarrollo a Vite 7, Vitest 4, `@vitejs/plugin-react` 5, jsdom 26 y `@types/node` 22 (`npm audit`: 0 vulnerabilidades); `testTimeout` de 20 s en `web/vite.config.ts`
+- [X] T088 Guía en dos tarjetas (`web/src/components/Welcome.tsx`): al iniciar solo "¿Cómo funciona?" y dos botones al final de la barra lateral (`App.tsx`), uno por tarjeta; textos con signos de interrogación y comillas tipográficas; pruebas en `Welcome.test.tsx`
+- [X] T089 Favicon con el logo de TalentHub (`web/public/favicon.png`, referenciado en `web/index.html`) y título de la pestaña "Relaciones Emprendimientos"
 
 ### Verificación de la revisión
 
