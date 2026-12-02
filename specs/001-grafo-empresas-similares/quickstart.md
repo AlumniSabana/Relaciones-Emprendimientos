@@ -95,11 +95,11 @@ En el navegador, abrir las herramientas de rendimiento, mover y acercar el grafo
 
    Escribe `web/src/data/matches.json` y `web/api/_catalog.ts`; no se editan a mano.
 
-2. La llave de Gemini va en `web/.env.local` (ignorado por git): `GEMINI_API_KEY=...`. Con `npm run dev` el chat funciona en local. En Vercel: Settings → Environment Variables → `GEMINI_API_KEY` (y volver a desplegar). Opcional: `GEMINI_MODEL` para probar primero otro modelo.
+2. La llave de Claude va en `web/.env.local` o `web/.env` (ignorados por git): `ANTHROPIC_API_KEY=...`. Con `npm run dev` el chat funciona en local. En Vercel: Settings → Environment Variables → `ANTHROPIC_API_KEY` (y volver a desplegar). Opcional: `ANTHROPIC_MODEL` para probar primero otro modelo.
 
 3. Probar: abrir "Preguntar al asistente" y escribir "Dime los emprendimientos de Cajicá que ofrezcan pastelería": responde con las empresas (LILILU, Basy pastelería, Postres Lirole…) y las resalta en el grafo. Abrir "Buscar matches", elegir "Postres Lirole" y ver las sugerencias (por ejemplo Cremas Vegetales como proveedor, afinidad alta).
 
-Si Google satura los modelos (503) el servidor reintenta hasta 52 s; si aun así falla, la app lo dice y se puede volver a preguntar.
+Si Anthropic satura los modelos (429/529) el servidor reintenta hasta 52 s; si aun así falla, la app lo dice y se puede volver a preguntar.
 
 ## Actualizar con un Excel nuevo y certificar
 

@@ -14,7 +14,7 @@ Al abrir la página aparece la guía **¿Cómo funciona?**; con los botones **¿
 |---|---|
 | Página | React 18, TypeScript (estricto), Vite 7, d3-force y d3-zoom (`web/`) |
 | Datos | Python con pandas, scikit-learn y openpyxl, ejecutados con [`uv`](https://docs.astral.sh/uv/) (`tools/`) |
-| Asistente | Función de servidor `web/api/chat.ts` que llama a Google Gemini |
+| Asistente | Función de servidor `web/api/chat.ts` que llama a Claude (API de Anthropic) |
 | Pruebas | pytest (`tests/`) y Vitest + Testing Library (`web/src/__tests__/`) |
 | CI | GitHub Actions (`.github/workflows/ci.yml`) |
 | Despliegue | Vercel (proyecto con *Root Directory* `web`; configuración en el panel de Vercel) |
@@ -44,15 +44,15 @@ Solo nombres (los valores nunca se versionan; `.env*` está en `.gitignore`):
 
 | Variable | Para qué | ¿Obligatoria? |
 |---|---|---|
-| `GEMINI_API_KEY` | Llave de Google Gemini para el asistente (`web/.env.local` en local; variable de entorno en Vercel) | Solo para el asistente; sin ella `/api/chat` responde 503 |
-| `GEMINI_MODEL` | Modelo a probar primero | Opcional |
+| `ANTHROPIC_API_KEY` | Llave de la API de Claude para el asistente (`web/.env.local` o `web/.env` en local; variable de entorno en Vercel) | Solo para el asistente; sin ella `/api/chat` responde 503 |
+| `ANTHROPIC_MODEL` | Modelo a probar primero (por defecto `claude-haiku-5-5`, con `claude-sonnet-5-5` de respaldo) | Opcional |
 
 ## Pruebas
 
 ```bash
 uv run --with pytest --with pandas --with scikit-learn --with openpyxl pytest -q   # desde la raíz: 161 pruebas
 uv run --with pandas --with scikit-learn python tools/certify.py                   # 15 comprobaciones de las relaciones
-cd web && npm test                                                                  # 213 pruebas
+cd web && npm test                                                                  # 216 pruebas
 cd web && npm run build                                                             # tipos + compilación
 ```
 

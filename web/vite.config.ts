@@ -7,7 +7,7 @@ function chatApi(): Plugin {
   return {
     name: "chat-api",
     configureServer(server) {
-      Object.assign(process.env, loadEnv(server.config.mode, server.config.root, "GEMINI_"));
+      Object.assign(process.env, loadEnv(server.config.mode, server.config.root, "ANTHROPIC_"));
       server.middlewares.use("/api/chat", async (req, res) => {
         const chunks: Buffer[] = [];
         for await (const chunk of req) chunks.push(chunk as Buffer);

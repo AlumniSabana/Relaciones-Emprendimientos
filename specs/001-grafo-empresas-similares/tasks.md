@@ -257,6 +257,7 @@ description: "Lista de tareas para el grafo de empresas similares"
 - [X] T087 Actualizar dependencias de desarrollo a Vite 7, Vitest 4, `@vitejs/plugin-react` 5, jsdom 26 y `@types/node` 22 (`npm audit`: 0 vulnerabilidades); `testTimeout` de 20 s en `web/vite.config.ts`
 - [X] T088 Guía en dos tarjetas (`web/src/components/Welcome.tsx`): al iniciar solo "¿Cómo funciona?" y dos botones al final de la barra lateral (`App.tsx`), uno por tarjeta; textos con signos de interrogación y comillas tipográficas; pruebas en `Welcome.test.tsx`
 - [X] T089 Favicon con el logo de TalentHub (`web/public/favicon.png`, referenciado en `web/index.html`) y título de la pestaña "Relaciones Emprendimientos"
+- [X] T090 Migrar el asistente de Gemini a Claude: `web/api/chat.ts` llama a `https://api.anthropic.com/v1/messages` con la herramienta obligada `responder` (`RESPONSE_TOOL` en `web/api/_chat.ts`), bloque de sistema con `cache_control` y modelos `claude-haiku-5-5` y `claude-sonnet-5-5`; la variable pasa a `ANTHROPIC_API_KEY` (y `ANTHROPIC_MODEL`) en `web/vite.config.ts`, `README.md`, quickstart y wiki; pruebas en `chat.handler.test.ts` y `chat.api.test.ts`
 
 ### Verificación de la revisión
 

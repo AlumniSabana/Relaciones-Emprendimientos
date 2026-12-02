@@ -36,6 +36,11 @@ describe("parseReply", () => {
     expect(parseReply(JSON.stringify({ answer: "ok", ids: [...many] }), many).ids).toHaveLength(MAX_IDS);
   });
 
+  it("accepts the tool input as an object, as Claude returns it", () => {
+    expect(parseReply({ answer: "Hola", ids: ["A", "Z"] }, known)).toEqual({ answer: "Hola", ids: ["A"] });
+    expect(parseReply(undefined, known)).toEqual({ answer: "", ids: [] });
+  });
+
   it("survives text that is not JSON or has the wrong shape", () => {
     expect(parseReply("no es json", known)).toEqual({ answer: "", ids: [] });
     expect(parseReply('{"answer":5,"ids":"A"}', known)).toEqual({ answer: "", ids: [] });
