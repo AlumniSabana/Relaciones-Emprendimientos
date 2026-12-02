@@ -52,6 +52,7 @@ export default function App() {
   // Elegir una empresa en la búsqueda la deja visible; el click en el grafo no mueve la vista.
   const selectFromSearch = (next: Selection) => {
     select(next);
+    
     if (next?.type === "company") setFocus((f) => ({ id: next.id, key: (f?.key ?? 0) + 1 }));
   };
 
@@ -91,7 +92,7 @@ export default function App() {
             ¿Qué encontrarás?
           </button>
           <button type="button" className="help-button" onClick={() => setWelcome("how")}>
-            ¿Cómo funciona?
+            ¿Cómo  funciona?
           </button>
         </div>
         </section>
